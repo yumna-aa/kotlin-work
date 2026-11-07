@@ -10,7 +10,13 @@ fun createDatabase() = mutableMapOf<String,String>()
 
 fun Database.load(filename: String) {
     // Add code here to read names and numbers from the file
+    Path(filename).forEachLine {
+        val (name, number) = it.split(",")
+        this[name] = number
+    }
     // and insert them as keys and values into the map
+
+    
 }
 
 fun Database.save(filename: String) {
